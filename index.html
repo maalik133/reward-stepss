@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>$100 Gift Card Steps</title>
+  <style>
+    :root {
+      --bg: #0f2f24;
+      --panel: #1e3932;
+      --panel-2: #24453d;
+      --text: #ffffff;
+      --muted: #c6d6cf;
+      --accent: #00a862;
+      --accent-2: #00754a;
+      --border: rgba(255,255,255,0.08);
+      --success: #00c06d;
+      --shadow: 0 20px 60px rgba(0,0,0,0.32);
+      --glow: 0 18px 36px rgba(0,117,74,0.28);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(0,168,98,0.14), transparent 30%),
+        linear-gradient(180deg, #081610 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    .card {
+      background: rgba(19, 39, 31, 0.96);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .reward-box {
+      width: 230px;
+      height: 128px;
+      margin: 0 auto 22px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), var(--glow);
+      padding: 18px;
+    }
+
+    .reward-box span {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-transform: lowercase;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 4.4vw, 2.25rem);
+      line-height: 1.1;
+      text-align: center;
+      margin: 0;
+      letter-spacing: -0.03em;
+    }
+
+    .highlight {
+      display: block;
+      color: #d9ffec;
+      margin-top: 8px;
+    }
+
+    .sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+      max-width: 42ch;
+      margin: 14px auto 0;
+    }
+
+    .panel {
+      margin-top: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .panel h2 {
+      margin: 0 0 16px;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+    }
+
+    .steps {
+      display: grid;
+      gap: 16px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .check {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      border-radius: 999px;
+      background: rgba(0,192,109,0.13);
+      border: 1px solid rgba(0,192,109,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #d9ffec;
+      font-weight: 700;
+    }
+
+    .step strong {
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 3px;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .faq-item + .faq-item {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #eefbf4;
+      font-size: 0.95rem;
+    }
+
+    .faq-item p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .precta {
+      margin-top: 18px;
+      text-align: center;
+      color: #eefbf4;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .cta {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      text-decoration: none;
+      text-align: center;
+      border: 0;
+      border-radius: 16px;
+      padding: 17px 18px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: white;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      box-shadow: var(--glow);
+      transition: transform .16s ease, box-shadow .16s ease, opacity .16s ease;
+    }
+
+    .cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 40px rgba(0,117,74,0.35);
+    }
+
+    .micro {
+      margin-top: 12px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+
+    .trust-row {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .trust-pill {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+
+    details {
+      margin-top: 18px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.02);
+      overflow: hidden;
+    }
+
+    summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 16px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    .compliance {
+      padding: 0 18px 18px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.65;
+    }
+
+    .compliance p { margin: 0 0 10px; }
+    .compliance p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 560px) {
+      .card { padding: 20px; border-radius: 22px; }
+      .reward-box { width: 190px; height: 106px; }
+      .reward-box span { font-size: 1.55rem; }
+      .trust-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="reward-box"><span>$100<br>gift card</span></div>
+
+      <h1>
+        Complete the steps below to receive your
+        <span class="highlight">$100 Starbucks Gift Card</span>
+      </h1>
+
+      <p class="sub">
+        Review the quick start guide so you know what to expect before continuing.
+      </p>
+
+      <div class="panel">
+        <h2>Quick Start Guide</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="check">✓</div>
+            <div>
+              <strong>Complete 2–3 required deals</strong>
+              <p>Participating deals may include app installs, surveys, or trial offers. The exact path can vary by user.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="check">✓</div>
+            <div>
+              <strong>Provide a valid email address</strong>
+              <p>This is used for progress-related updates and next-step communication.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="check">✓</div>
+            <div>
+              <strong>Must be 18 years of age or older</strong>
+              <p>Eligibility requirements apply, so make sure the information you enter is accurate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Common Questions</h2>
+        <div class="faq-item">
+          <strong>What are the deals?</strong>
+          <p>They may include advertiser actions such as downloading apps, completing surveys, or trying new services.</p>
+        </div>
+        <div class="faq-item">
+          <strong>Why am I seeing this page first?</strong>
+          <p>This page explains the process ahead of time so you know the requirements before moving forward.</p>
+        </div>
+        <div class="faq-item">
+          <strong>What happens after I continue?</strong>
+          <p>You will go to the next page where you can begin the required steps and review the available offers.</p>
+        </div>
+      </div>
+
+      <p class="precta">Tap below to continue and begin the steps.</p>
+
+      <a class="cta" href="https://www.rewardsgiantusa.com/?Flow=6b51d955-0748-462e-9eb5-0ccdd7eceb37&isPrePop=true&RBC=1&reward=starbucks100dsc&o=216125&affsecid=4856158071&subaff1=&subaff2=207555&subaff3=247697&aff_pixel=&subaff4=starbucks100dsc-default-32359&DVID=&bckm=1" rel="nofollow sponsored">Continue to Next Step →</a>
+
+      <p class="micro">
+        By continuing, you acknowledge that eligibility and completion requirements apply.
+      </p>
+
+      <div class="trust-row">
+        <div class="trust-pill">Clear steps before you continue</div>
+        <div class="trust-pill">Requirements explained up front</div>
+        <div class="trust-pill">Designed for mobile traffic</div>
+      </div>
+
+      <details>
+        <summary>Disclosure</summary>
+        <div class="compliance">
+          <p>This page explains the process before you continue to the next step.</p>
+          <p>Eligibility and completion requirements apply.</p>
+          <p>Users may be required to complete 2–3 deals, provide a valid email address, and meet age requirements.</p>
+          <p>Deals may include app downloads, surveys, or trial offers. The specific path may vary.</p>
+          <p>This page does not guarantee reward delivery or completion outcome for every user.</p>
+        </div>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
